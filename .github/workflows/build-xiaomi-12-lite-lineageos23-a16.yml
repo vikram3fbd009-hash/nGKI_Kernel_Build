@@ -1,4 +1,4 @@
-name: Build Redmi Note 10 5G (camellia Mainline 6.18)
+name: Build Xiaomi 12 Lite (LineageOS 23 A16)
 
 on:
   workflow_call:
@@ -6,14 +6,14 @@ on:
 
 env:
   # Device env
-  DEVICE_NAME : "camellia"              # ✅ changed
-  DEVICE_CODENAME : "camellia"          # ✅ changed
+  DEVICE_NAME : "camellia"
+  DEVICE_CODENAME : "camellia"
 
-  CUSTOM_CMDS : "CROSS_COMPILE=aarch64-linux-gnu- CLANG_TRIPLE=aarch64-linux-gnu- TARGET_PRODUCT=camellia"   # ✅ changed
+  CUSTOM_CMDS : "CROSS_COMPILE=aarch64-linux-gnu- CLANG_TRIPLE=aarch64-linux-gnu- TARGET_PRODUCT=taoyao"
   EXTRA_CMDS : "LLVM=1 LLVM_IAS=1"
 
-  KERNEL_SOURCE : "https://github.com/chenggenh01-create/camellia-mainline-kernel.git"   # ✅ changed
-  KERNEL_BRANCH : "main"                # ⚠️ confirm branch (main/master) from repo
+  KERNEL_SOURCE : "https://github.com/chenggenh01-create/camellia-mainline-kernel"
+  KERNEL_BRANCH : "main"
 
   CLANG_SOURCE : "https://github.com/bachnxuan/aosp_clang_mirror/releases/download/clang-r563880c-13989888/clang-r563880c.tar.gz"
   CLANG_BRANCH : "lineage-20.0"
@@ -25,7 +25,7 @@ env:
   GCC_32_BRANCH : "android12L-release"
 
   DEFCONFIG_SOURCE: ""
-  DEFCONFIG_NAME : "camellia_deepin_defconfig"   # ✅ changed
+  DEFCONFIG_NAME : "taoyao_defconfig"
   DEFCONFIG_ORIGIN_IMAGE: ""
   DEFCONFIG_FROM_BOOT: false
 
@@ -33,70 +33,72 @@ env:
   KERNELSU_BRANCH : ""
 
   KERNELSU_AUTO_GET : "true"
-  KERNELSU_AUTO_FORK : "xxksu"   # xxksu, rsuntk, next, bakasu, sukisu
+  KERNELSU_AUTO_FORK : "xxksu" # xxksu, rsuntk , next, bakasu and sukisu
 
   SUSFS_ENABLE : true
   SUSFS_FIXED : true
 
   AK3_SOURCE : "https://github.com/cyberc3dr/AnyKernel3.git"
-  AK3_BRANCH : "taoyao"           # ⚠️ ye branch camellia ke liye hai kya? verify karo
+  AK3_BRANCH : "taoyao"
 
   BOOT_SOURCE : ""
 
   NEED_DTBO : false
   NEED_SAFE_DTBO : false
 
-  ROM_TEXT : "camellia_mainline_6.18"    # ✅ changed
+  ROM_TEXT : "lineageos23_a16"
 
-  PYTHON_VERSION: "3"
+  # Other env
+  PYTHON_VERSION: "3" # Only 2(Ubuntu 22.04 and Ubuntu 20.04) or 3(Any OS Versions).
 
-  PACK_METHOD: "AnyKernel3"
-  PACK_KMODULES: "false"
+  PACK_METHOD: "AnyKernel3" # AnyKernel3 need SOURCE and BRANCH, MKBOOTIMG needn't it.
+  PACK_KMODULES: "false" # if u want pack kernel modules (.ko) into Anykernel3.
 
-  KERNELSU_METHOD: "shell"
-  KERNELSU_SUS_PATCH: "false"
+  KERNELSU_METHOD: "shell" # shell, manual and only.
+  KERNELSU_SUS_PATCH: "false" # if u need manual susfs patch to kernelsu.
 
-  PATCHES_SOURCE: "cyberc3dr/NonGKI_Kernel_Patches"
-  PATCHES_BRANCH: "common-5.4"    # ⚠️ mainline 6.18 ke liye alag branch check karo
+  PATCHES_SOURCE: "cyberc3dr/NonGKI_Kernel_Patches" # [your_name]/[your_patch] -> gooder123/NonGKI_Patcher
+  PATCHES_BRANCH: "common-5.4" # [your_branch] -> main
 
-  SUSFS_FOLDER_FIXED: "camellia"  # ✅ changed (ya blank rakho agar folder na ho)
-  SUSFS_PATCH_FIXED: ""
+  SUSFS_FOLDER_FIXED: "xiaomi_12_lite" # Fill in your patch prefix directory here. Leave it blank if there isn't one. -> your_folder
+  SUSFS_PATCH_FIXED: "susfs_fix_fdc" # Fill in your patches here. If there are multiple patches, please separate them with a comma. Leave it blank if there isn't one. -> patch1,patch2
 
-  REKERNEL_ENABLE: "false"
-  DROIDSPACES_ENABLE: "false"
-  NOMOUNT_ENABLE: "true"          # ✅ ZeroMount/NoMount ON
-  FGETPRIORITY_ENABLE: "true"
-  VPNHIDE_ENABLE: "true"
+  REKERNEL_ENABLE: "false" # if u need Re:Kernel.
+  DROIDSPACES_ENABLE: "false" # if u need Droidspaces or LXC/Docker.
+  NOMOUNT_ENABLE: "true" # if u need NoMount.
+  FGETPRIORITY_ENABLE: "true" #if u need hide getpriority.
+  VPNHIDE_ENABLE: "true" #if u need hide vpn status.
 
-  HOOK_METHOD: "branchlink"
+  HOOK_METHOD: "branchlink" # Manual hook method ->  syscall.
 
-  KERNEL_PATCH: "false"
+  KERNEL_PATCH: "false" # If your kernel version is <= 4.9, you have the option of enabling the patch to patch the kernel_write and kernel_read functions.
 
-  KPM_ENABLE: "false"
-  KPM_INLINE: "false"
-  KPM_KPATCH_NEXT: "false"
-  KPM_PATCH_SOURCE: "https://raw.githubusercontent.com/SukiSU-Ultra/SukiSU_patch/refs/heads/main/kpm/patch_linux"
+  KPM_ENABLE: "false" # Anyone devices.
+  KPM_INLINE: "false" # Only use it for SukiSU-Ultra.
+  KPM_KPATCH_NEXT: "false" # If u want hook KPatch-Next in build step.
+  KPM_PATCH_SOURCE: "https://raw.githubusercontent.com/SukiSU-Ultra/SukiSU_patch/refs/heads/main/kpm/patch_linux" # If u want to use KPM Inline,so you need set patch exec file source -> raw.githubusercontent.com/Test/Test/patch .
 
-  BASEBAND_GUARD_ENABLE: "true"
-  BASEBAND_GUARD_BOOT: "false"
+  BASEBAND_GUARD_ENABLE: "true" #if u want prevent unauthorized writes to critical partitions/device nodes.
+  BASEBAND_GUARD_BOOT: "false" #if u want to protect boot partition.
 
-  GENERATE_DTB: "true"
-  GENERATE_CHIP: "mediatek"       # ✅ changed (camellia = MT6833)
-  CUSTOM_DTB: "false"             # ✅ changed (custom dtb nahi hai)
-  DTB_NAME: ""
+  GENERATE_DTB: "true" # if u kernel need DTB , but cannot auto generate it. (Only Anykernel3).
+  GENERATE_CHIP: "qcom" # only supported for qcom and mediatek.
+  CUSTOM_DTB: "true" # if u want use custom dtb file, and need set DTB_NAME.
+  DTB_NAME: "yupik" # if u want use custom dtb file, please set it
 
-  BUILD_DEBUGGER: "false"
-  SKIP_PATCH: "true"              # ✅ recommend true (mainline kernel ke saath patches fail ho sakte hain)
-  
-  BUILD_OTHER_CONFIG: "false"
-  MERGE_CONFIG_FILES: ""
+  BUILD_DEBUGGER: "false" # Output build errors.
+  SKIP_PATCH: "false" # Ignore errors found in Patch Debugger.
 
-  FREE_MORE_SPACE: "false"
+  BUILD_OTHER_CONFIG: "false" # Merge config files.
+  MERGE_CONFIG_FILES: "vendor/xiaomi/polaris.config,vendor/debugfs.config"
+
+  FREE_MORE_SPACE: "false" # if u want get more space, enabled it.
 
 jobs:
   build-kernel:
-    name: Redmi Note 10 5G (camellia Mainline 6.18)
-    runs-on: ubuntu-24.04
+    name: Xiaomi 12 Lite (LineageOS 23 A16)
+    runs-on: ubuntu-24.04 # u can changed to ubuntu 22.04, and need container set ubuntu-24.04
+    # container: archlinux/archlinux:latest # if u need use arch linux -> archlinux/archlinux:latest or ubuntu 20.04 -> ubuntu:focal
     env:
       CCACHE_COMPILERCHECK: "%compiler% -dumpmachine; %compiler% -dumpversion"
       CCACHE_NOHASHDIR: "true"
@@ -120,6 +122,7 @@ jobs:
 
       - name: 🪛 Extra Kernel Options
         run: |
+          # Only ${{ env.DEVICE_NAME }} use it.
           cd $GITHUB_WORKSPACE/device_kernel
           # Nothing
 
